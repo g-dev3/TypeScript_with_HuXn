@@ -1,0 +1,11 @@
+import express, { urlencoded } from "express";
+import authRouter from "./routes/auth.routes.js";
+
+const app = express();
+
+app.use(express.json());
+app.use(urlencoded({ extended: true }));
+
+app.use("/auth", authRouter);
+
+export default app;
